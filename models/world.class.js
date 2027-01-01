@@ -7,7 +7,9 @@ class World {
     keyboard;
     camera_x = -100;
     statusBar = new StatusBar;
+    coinBar = new CoinBar();
     throwableObject = [];
+
 
 
     constructor(canvas, keyboard) {
@@ -63,6 +65,7 @@ class World {
         this.addObjectsToMap(this.level.backgroundObjects);
         this.ctx.translate(-this.camera_x, 0);
         this.addToMap(this.statusBar);
+        this.addToMap(this.coinBar);
         this.ctx.translate(this.camera_x, 0);
         this.addToMap(this.character);
         this.addObjectsToMap(this.level.clouds);
