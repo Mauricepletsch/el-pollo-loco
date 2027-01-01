@@ -48,7 +48,7 @@ class Character extends MovableObject {
         this.loadImages(this.IMAGES_Walking);
         this.loadImages(this.IMAGES_JUMPING);
         this.loadImages(this.IMAGES_DEAD);
-        this.loadImage(this.IMAGES_HURT);
+        this.loadImages(this.IMAGES_HURT);
         this.applyGravity();
         this.animate();
 
@@ -78,7 +78,7 @@ class Character extends MovableObject {
 
         setInterval(() => {
 
-            if (this.isDead) {
+            if (this.isDead()) {
                 this.playAnimation(this.IMAGES_DEAD);
             } else if (this.isHurt()) {
                 this.playAnimation(this.IMAGES_HURT);
@@ -92,12 +92,13 @@ class Character extends MovableObject {
                 }
             }
 
-        }, 50);
+        }, 110);
 
     }
 
     jump() {
         this.speedY = 30;
+        this.currentImage = 0;
     }
 
 }

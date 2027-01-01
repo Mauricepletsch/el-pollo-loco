@@ -2,6 +2,9 @@ let canvas;
 let world;
 let keyboard = new Keyboard();
 
+
+/** Startet das Spiel und erstellt die Welt. */
+
 function init() {
     canvas = document.getElementById('canvas');
     world = new World(canvas, keyboard);
@@ -27,6 +30,9 @@ window.addEventListener("keydown", (event) => {
     if (event.keyCode == 32) {
         keyboard.SPACE = true;
     }
+    if (event.keyCode == 68) {
+        keyboard.D = true;
+    }
 
 });
 
@@ -46,6 +52,9 @@ window.addEventListener("keyup", (event) => {
     }
     if (event.keyCode == 32) {
         keyboard.SPACE = false;
+    }
+    if (event.keyCode == 68) {
+        keyboard.D = false;
     }
 
 });
