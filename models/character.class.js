@@ -54,6 +54,7 @@ class Character extends MovableObject {
 
     }
 
+    /** Startet die Bewegung und die Animationen von Pepe. */
     animate() {
         setInterval(() => {
             this.walking_sound.pause();
@@ -96,6 +97,7 @@ class Character extends MovableObject {
 
     }
 
+    /** Lässt Pepe springen. */
     jump() {
         this.speedY = 30;
         this.currentImage = 0;

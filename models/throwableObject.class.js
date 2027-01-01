@@ -11,6 +11,8 @@ class ThrowableObject extends MovableObject {
     }
 
 
+
+    /** Wirft die Flasche nach rechts. */
     throw() {
         this.speedY = 30;
         this.applyGravity();

@@ -22,12 +22,22 @@ class StatusBar extends DrawableObject {
         this.setPercentage(100);
     }
 
+
+    /**
+ * Setzt den Wert und zeigt das passende Bild.
+ * @param {number} precentage - Wert von 0 bis 100
+ */
     setPercentage(precentage) {
         this.precentage = precentage;
         let path = this.IMAGES[this.resolveImageIndex()];
         this.img = this.imageCache[path];
     }
 
+
+    /**
+ * Ermittelt, welches Bild zum Wert passt.
+ * @returns {number}
+ */
     resolveImageIndex() {
         if (this.precentage == 100) {
             return 5;

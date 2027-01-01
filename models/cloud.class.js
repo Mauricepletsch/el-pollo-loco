@@ -11,6 +11,7 @@ class Cloud extends MovableObject {
 
     }
     
+    /** Bewegt die Wolke nach links. */
     animate() {
         setInterval(() => {
             this.moveLeft();

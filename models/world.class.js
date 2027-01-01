@@ -20,10 +20,14 @@ class World {
         this.run();
 
     }
+
+    /** Gibt Pepe Zugriff auf die Welt. */
     setWorld() {
         this.character.world = this;
     }
 
+
+    /** Prüft alle 200 ms Kollisionen und Würfe. */
     run() {
         setInterval(() => {
 
@@ -32,6 +36,7 @@ class World {
         }, 200);
     }
 
+    /** Wirft eine Flasche, wenn D gedrückt ist. */
     checkThrowObjects() {
         if (this.keyboard.D) {
             let bottle = new ThrowableObject(this.character.x + 100, this.character.y + 100);
@@ -39,6 +44,7 @@ class World {
         }
     }
 
+    /** Prüft, ob Pepe einen Gegner berührt. */
     checkCollisions() {
         this.level.enemies.forEach((enemy) => {
             if (this.character.isColliding(enemy) && !this.character.isHurt()) {
@@ -49,6 +55,7 @@ class World {
         });
     }
 
+    /** Zeichnet das ganze Spiel immer wieder neu. */
     draw() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         this.ctx.translate(this.camera_x, 0);
@@ -71,12 +78,22 @@ class World {
         });
     }
 
+
+/**
+ * Zeichnet mehrere Objekte.
+ * @param {DrawableObject[]} objects - Liste mit Objekten
+ */
     addObjectsToMap(objects) {
         objects.forEach(o => {
             this.addToMap(o);
         });
     }
 
+
+    /**
+ * Zeichnet ein einzelnes Objekt.
+ * @param {DrawableObject} mo - Das Objekt
+ */
     addToMap(mo) {
         if (mo.otherDirection) {
             this.flipImage(mo)
@@ -92,6 +109,11 @@ class World {
         }
     }
 
+
+/**
+ * Spiegelt das Bild.
+ * @param {DrawableObject} mo - Das Objekt
+ */
     flipImage(mo) {
         this.ctx.save();
         this.ctx.translate(mo.width, 0);
@@ -99,6 +121,11 @@ class World {
         mo.x = mo.x * -1;
     }
 
+
+    /**
+ * Macht die Spiegelung rückgängig.
+ * @param {DrawableObject} mo - Das Objekt
+ */
     flipImageBack(mo) {
         mo.x = mo.x * -1;
         this.ctx.restore();

@@ -16,6 +16,8 @@ class Chicken extends MovableObject {
         this.speed = 0.15 + Math.random() * 0.5;
         this.animate();
     }
+
+    /** Lässt das Huhn laufen und animiert es. */
     animate() {
         setInterval(() => {
             this.moveLeft();
